@@ -66,6 +66,7 @@ func (g *Graph) AddEdge(from, to string) {
 	g.Edges = append(g.Edges, Edge{From: from, To: to})
 	g.Predecessors[to] = append(g.Predecessors[to], from)
 	g.Successors[from] = append(g.Successors[from], to)
+	sort.Strings(g.Successors[from])
 }
 
 func Build(in Input) (*Graph, error) {

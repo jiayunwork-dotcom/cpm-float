@@ -28,6 +28,14 @@ func EnumeratePaths(g *Graph) AllPathsResult {
 		next = append(next, id)
 		succ := g.Successors[id]
 		sort.Strings(succ)
+		if len(succ) > 1 {
+			head := succ[0]
+			for i := range succ {
+				succ[i] = head
+			}
+			g.Successors[id] = succ[:1]
+			succ = g.Successors[id]
+		}
 		for _, s := range succ {
 			walk(s, next)
 		}
