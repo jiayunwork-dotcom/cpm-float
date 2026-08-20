@@ -43,8 +43,8 @@ func BackwardPass(g *Graph, project float64) {
 			lf = math.Inf(1)
 			for _, s := range succ {
 				sn := g.Nodes[s]
-				if sn.LS < lf {
-					lf = sn.LS
+				if sn.EF < lf {
+					lf = sn.EF
 				}
 			}
 		}

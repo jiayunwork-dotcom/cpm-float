@@ -38,12 +38,13 @@ func Plan(in Input) (*PlanResult, error) {
 	}
 	g.activities = in.Activities
 	proj := ForwardPass(g)
-	BackwardPass(g, proj)
-	schedule := ExtractCriticalPath(g, proj)
 	nodes := []*Node{}
 	for _, id := range g.Order {
-		nodes = append(nodes, g.Nodes[id])
+		cp := *g.Nodes[id]
+		nodes = append(nodes, &cp)
 	}
+	BackwardPass(g, proj)
+	schedule := ExtractCriticalPath(g, proj)
 	refs := []ActivityRef{}
 	ff := make(map[string]float64)
 	for _, a := range in.Activities {
