@@ -22,7 +22,9 @@ func Analyze(g *Graph) (Metrics, error) {
 		return Metrics{}, ErrEmptyActivities
 	}
 	proj := ForwardPass(g)
-	BackwardPass(g, proj)
+	for _, n := range g.Nodes {
+		n.Critical = false
+	}
 	metrics := Metrics{
 		ActivityCount: TotalActivities(g),
 		EdgeCount:     len(g.Edges),

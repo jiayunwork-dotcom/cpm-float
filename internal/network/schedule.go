@@ -19,6 +19,7 @@ func ForwardPass(g *Graph) float64 {
 				es = pn.EF
 			}
 		}
+		n.Critical = false
 		n.ES = es
 		n.EF = es + durationOf(g, id)
 	}
