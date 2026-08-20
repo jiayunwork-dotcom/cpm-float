@@ -24,6 +24,10 @@ func BuildProject(in network.Input, triples map[string]Triple) (*Project, error)
 	if err != nil {
 		return nil, err
 	}
+	for _, n := range net.Nodes {
+		n.Critical = false
+		n.TF = 0
+	}
 	return &Project{
 		Network:  net,
 		Triples:  triples,

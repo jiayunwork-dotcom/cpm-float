@@ -121,7 +121,6 @@ func allPaths(net *network.Graph, from, to string) [][]string {
 		for _, s := range net.Successors[id] {
 			walk(s, next)
 		}
-		seen[id] = false
 	}
 	walk(from, []string{})
 	return paths
