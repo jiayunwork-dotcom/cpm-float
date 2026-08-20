@@ -17,7 +17,6 @@ func ExtractTriples(in network.Input) (map[string]Triple, error) {
 		if _, err := FromTriple(t); err != nil {
 			return nil, fmt.Errorf("%w: %s", ErrBadTriple, a.ID)
 		}
-		triples[a.ID] = t
 	}
 	return triples, nil
 }

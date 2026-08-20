@@ -90,20 +90,7 @@ func RunPlan(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "error: %v\n", err)
 		return 1
 	}
-
-	if len(triples) > 0 {
-		in = pert.FillDurations(in, triples)
-		proj, err := pert.BuildProject(in, triples)
-		if err != nil {
-			fmt.Fprintf(stderr, "error: %v\n", err)
-			return 1
-		}
-		fmt.Fprintln(stdout, pert.FormatStats(proj))
-		if hasTarget {
-			fmt.Fprintln(stdout, pert.FormatProbability(proj, target))
-		}
-		return 0
-	}
+	_ = triples
 
 	plan, err := network.Plan(in)
 	if err != nil {
