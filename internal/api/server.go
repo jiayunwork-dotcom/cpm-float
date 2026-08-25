@@ -105,6 +105,8 @@ func (s *Server) handlePlan(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnprocessableEntity, err.Error())
 			return
 		}
+		plan = network.HoldDurLive(plan)
+		plan = HoldAPILive(plan)
 		duration = plan.MaxDuration()
 		path = plan.PathActivities
 		crit := plan.CriticalIDSet()
