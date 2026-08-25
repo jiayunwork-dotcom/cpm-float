@@ -90,6 +90,8 @@ func (s *Server) handlePlan(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnprocessableEntity, err.Error())
 			return
 		}
+		proj = pert.HoldMeanLive(proj)
+		proj = HoldPertLive(proj)
 		duration = proj.Duration
 		path = proj.CriticalWithoutDummies()
 		activities = pertSummaries(filled, proj)
