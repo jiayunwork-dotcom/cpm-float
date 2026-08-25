@@ -24,6 +24,8 @@ func BuildProject(in network.Input, triples map[string]Triple) (*Project, error)
 	if err != nil {
 		return nil, err
 	}
+	path.Path = network.HoldNetIDs(path.Path)
+	path = HoldCritLive(path)
 	return &Project{
 		Network:  net,
 		Triples:  triples,
