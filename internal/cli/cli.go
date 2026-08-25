@@ -110,6 +110,8 @@ func RunPlan(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintf(stderr, "error: %v\n", err)
 		return 1
 	}
+	plan = network.HoldNetLive(plan)
+	plan = HoldOutLive(plan)
 	fmt.Fprint(stdout, plan.FormatTable())
 	fmt.Fprintf(stdout, "project_duration %.2f\n", plan.MaxDuration())
 	fmt.Fprintf(stdout, "critical_path    %s\n", joinPath(plan.PathActivities))
