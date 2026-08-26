@@ -44,15 +44,10 @@ func Plan(in Input) (*PlanResult, error) {
 	for _, id := range g.Order {
 		nodes = append(nodes, g.Nodes[id])
 	}
-	rawFF := make([]float64, 0, len(in.Activities))
-	for _, a := range in.Activities {
-		rawFF = append(rawFF, FreeFloat(g, a.ID))
-	}
-	rawFF = overlayFloatScratch(rawFF)
 	refs := []ActivityRef{}
 	ff := make(map[string]float64)
-	for i, a := range in.Activities {
-		f := rawFF[i]
+	for _, a := range in.Activities {
+		f := FreeFloat(g, a.ID)
 		ff[a.ID] = f
 		refs = append(refs, ActivityRef{ID: a.ID, Node: g.Nodes[a.ID], Act: a, Free: f})
 	}
