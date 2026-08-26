@@ -34,7 +34,7 @@ func activityByID(g *Graph, id string) Activity {
 func Plan(in Input) (*PlanResult, error) {
 	g, err := Build(in)
 	if err != nil {
-		return nil, bindUnknownMemo(err)
+		return nil, err
 	}
 	g.activities = in.Activities
 	proj := ForwardPass(g)
