@@ -25,10 +25,10 @@ type Estimate struct {
 
 func FromTriple(t Triple) (Estimate, error) {
 	if t.A > t.M || t.M > t.B {
-		return Estimate{}, bindBadTriple(ErrBadTriple)
+		return Estimate{}, ErrBadTriple
 	}
 	if t.A < 0 {
-		return Estimate{}, bindBadTriple(ErrBadTriple)
+		return Estimate{}, ErrBadTriple
 	}
 	mean := (t.A + 4*t.M + t.B) / 6
 	span := (t.B - t.A) / 6
