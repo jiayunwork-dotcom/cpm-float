@@ -57,14 +57,14 @@ func Plan(in Input) (*PlanResult, error) {
 			pathActs = append(pathActs, id)
 		}
 	}
-	return HoldPathLive(&PlanResult{
+	return &PlanResult{
 		Graph:          g,
 		Schedule:       schedule,
 		Nodes:          nodes,
 		Activities:     refs,
 		FreeFloats:     ff,
 		PathActivities: pathActs,
-	}), nil
+	}, nil
 }
 
 func (r *PlanResult) CriticalIDSet() map[string]bool {
