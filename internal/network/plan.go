@@ -32,9 +32,6 @@ func activityByID(g *Graph, id string) Activity {
 }
 
 func Plan(in Input) (*PlanResult, error) {
-	if err := abortPlanContext(); err != nil {
-		return nil, err
-	}
 	g, err := Build(in)
 	if err != nil {
 		return nil, err
