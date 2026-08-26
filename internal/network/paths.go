@@ -58,7 +58,7 @@ func LongestPaths(g *Graph, project float64) []PathLength {
 		}
 		return out[i].Length > out[j].Length
 	})
-	return HoldLenLive(out)
+	return out
 }
 
 func ParallelCriticalPaths(g *Graph, project float64) [][]string {
